@@ -42,13 +42,8 @@ export const MotionToggleButton: React.FC<MotionToggleButtonProps> = ({
       onClick={toggleUserPaused}
       disabled={prefersReducedMotion}
       aria-pressed={isPausedState}
-      aria-label={
-        prefersReducedMotion
-          ? 'Continuous animations disabled by system reduced-motion preference'
-          : userPaused
-            ? 'Resume ambient motion'
-            : 'Pause ambient motion'
-      }
+      aria-label={compact ? (prefersReducedMotion ? 'Reduced Motion — system preference' : userPaused ? 'Resume Motion' : 'Pause Motion') : label}
+      title={prefersReducedMotion ? 'Continuous animations disabled by system reduced-motion preference' : undefined}
       data-motion-toggle="true"
       className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border px-3 py-2 text-xs font-bold tracking-wide uppercase whitespace-nowrap transition-colors duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-65 ${surfaceClasses} ${className}`}
     >
