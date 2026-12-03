@@ -73,20 +73,20 @@ export const ContactPage: React.FC = () => {
       </section>
 
       <section className="px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="border border-[#0b0b0d]/20 bg-white p-6 sm:p-8">
-              <h2 className="font-display text-3xl font-extrabold text-[#0b0b0d] uppercase">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="border border-[#0b0b0d]/20 bg-white p-4 sm:p-8">
+              <h2 className="font-display text-3xl font-extrabold text-[#0b0b0d] uppercase [overflow-wrap:anywhere]">
                 Direct Channels
               </h2>
               <div className="mt-5 space-y-4 text-sm text-[#3a3a42]">
                 <div className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#e8561a]" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-bold text-[#0b0b0d]">Official Email</p>
                     <a
                       href={`mailto:${BRAND_CONTACT.email}`}
-                      className="font-semibold text-[#135796] underline underline-offset-4"
+                      className="[overflow-wrap:anywhere] font-semibold text-[#135796] underline underline-offset-4"
                     >
                       {BRAND_CONTACT.email}
                     </a>
@@ -101,7 +101,7 @@ export const ContactPage: React.FC = () => {
                     own email client to{' '}
                     <a
                       href={`mailto:${BRAND_CONTACT.email}`}
-                      className="font-semibold text-[#135796] underline"
+                      className="[overflow-wrap:anywhere] font-semibold text-[#135796] underline"
                     >
                       {BRAND_CONTACT.email}
                     </a>
@@ -112,18 +112,18 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="border border-[#0b0b0d]/20 bg-white p-6 sm:p-8">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="border border-[#0b0b0d]/20 bg-white p-4 sm:p-8">
               {preparedMailtoHref ? (
                 <div role="status" className="py-2">
                   <div className="border-l-4 border-[#c81d34] bg-[#fff6ed] p-4">
                     <div className="flex items-start gap-3 text-[#c81d34]">
                       <AlertCircle className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
-                      <div>
+                      <div className="min-w-0">
                         <h2
                           id="contact-draft-status"
                           tabIndex={-1}
-                          className="font-display text-3xl font-extrabold text-[#0b0b0d] uppercase"
+                          className="font-display text-3xl font-extrabold text-[#0b0b0d] uppercase [overflow-wrap:anywhere]"
                         >
                           Email Draft Ready — Not Sent Yet
                         </h2>
@@ -134,7 +134,7 @@ export const ContactPage: React.FC = () => {
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-[#3a3a42]">
                       To complete your inquiry, open your email application below to review and send
-                      this prepared message directly to <strong>{BRAND_CONTACT.email}</strong>.
+                      this prepared message directly to <strong className="[overflow-wrap:anywhere]">{BRAND_CONTACT.email}</strong>.
                     </p>
                   </div>
 
@@ -143,7 +143,7 @@ export const ContactPage: React.FC = () => {
                       <dt className="font-mono-spec text-xs font-bold text-[#4b4b53] uppercase">
                         Recipient
                       </dt>
-                      <dd className="font-semibold text-[#0b0b0d]">{BRAND_CONTACT.email}</dd>
+                      <dd className="[overflow-wrap:anywhere] font-semibold text-[#0b0b0d]">{BRAND_CONTACT.email}</dd>
                     </div>
                     <div>
                       <dt className="font-mono-spec text-xs font-bold text-[#4b4b53] uppercase">
@@ -155,7 +155,7 @@ export const ContactPage: React.FC = () => {
                       <dt className="font-mono-spec text-xs font-bold text-[#4b4b53] uppercase">
                         Sender
                       </dt>
-                      <dd className="text-[#0b0b0d]">
+                      <dd className="[overflow-wrap:anywhere] text-[#0b0b0d]">
                         {form.name.trim()} ({form.email.trim()})
                       </dd>
                     </div>
@@ -163,7 +163,7 @@ export const ContactPage: React.FC = () => {
                       <dt className="font-mono-spec text-xs font-bold text-[#4b4b53] uppercase">
                         Prepared Message
                       </dt>
-                      <dd className="mt-1 whitespace-pre-wrap text-[#2b2b33]">
+                      <dd className="mt-1 whitespace-pre-wrap [overflow-wrap:anywhere] text-[#2b2b33]">
                         {form.message.trim()}
                       </dd>
                     </div>
@@ -172,7 +172,7 @@ export const ContactPage: React.FC = () => {
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <a
                       href={preparedMailtoHref}
-                      className="inline-flex min-h-[48px] items-center gap-2 bg-[#0b0b0d] px-6 py-3 text-sm font-bold text-white uppercase transition-colors hover:bg-[#e8561a] hover:text-[#0b0b0d]"
+                      className="inline-flex min-h-[48px] max-w-full items-center gap-2 bg-[#0b0b0d] px-4 sm:px-6 py-3 text-sm font-bold text-white uppercase transition-colors hover:bg-[#e8561a] hover:text-[#0b0b0d]"
                     >
                       <Mail className="h-4 w-4" aria-hidden="true" />
                       Open Email App to Send
@@ -236,7 +236,7 @@ export const ContactPage: React.FC = () => {
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                      className="mt-1.5 min-h-[44px] w-full border border-[#0b0b0d]/25 bg-[#f7f6f2] px-3.5 text-sm text-[#0b0b0d]"
+                      className="mt-1.5 min-h-[44px] min-w-0 w-full max-w-full border border-[#0b0b0d]/25 bg-[#f7f6f2] px-3.5 text-sm text-[#0b0b0d]"
                     />
                     {errors.name && (
                       <p
@@ -266,7 +266,7 @@ export const ContactPage: React.FC = () => {
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                      className="mt-1.5 min-h-[44px] w-full border border-[#0b0b0d]/25 bg-[#f7f6f2] px-3.5 text-sm text-[#0b0b0d]"
+                      className="mt-1.5 min-h-[44px] min-w-0 w-full max-w-full border border-[#0b0b0d]/25 bg-[#f7f6f2] px-3.5 text-sm text-[#0b0b0d]"
                     />
                     {errors.email && (
                       <p
@@ -293,7 +293,7 @@ export const ContactPage: React.FC = () => {
                       onChange={(e) => setForm({ ...form, topic: e.target.value })}
                       aria-invalid={Boolean(errors.topic)}
                       aria-describedby={errors.topic ? 'contact-topic-error' : undefined}
-                      className="mt-1.5 min-h-[44px] w-full border border-[#0b0b0d]/25 bg-[#f7f6f2] px-3.5 text-sm text-[#0b0b0d]"
+                      className="mt-1.5 min-h-[44px] min-w-0 w-full max-w-full border border-[#0b0b0d]/25 bg-[#f7f6f2] px-3.5 text-sm text-[#0b0b0d]"
                     >
                       <option value="General Brand Inquiry">General Brand Inquiry</option>
                       <option value="Stockist & Trade Inquiry">Stockist &amp; Trade Inquiry</option>
@@ -327,7 +327,7 @@ export const ContactPage: React.FC = () => {
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      className="mt-1.5 w-full border border-[#0b0b0d]/25 bg-[#f7f6f2] p-3.5 text-sm text-[#0b0b0d]"
+                      className="mt-1.5 min-w-0 w-full max-w-full border border-[#0b0b0d]/25 bg-[#f7f6f2] p-3.5 text-sm text-[#0b0b0d]"
                     />
                     {errors.message && (
                       <p
@@ -370,7 +370,7 @@ export const ContactPage: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="min-h-[48px] cursor-pointer bg-[#0b0b0d] px-6 py-3 text-sm font-bold text-white uppercase transition-colors hover:bg-[#e8561a] hover:text-[#0b0b0d]"
+                    className="min-h-[48px] max-w-full cursor-pointer bg-[#0b0b0d] px-4 sm:px-6 py-3 text-sm font-bold text-white uppercase transition-colors hover:bg-[#e8561a] hover:text-[#0b0b0d]"
                   >
                     Prepare Direct Email
                   </button>
