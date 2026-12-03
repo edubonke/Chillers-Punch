@@ -4,9 +4,21 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
+  const pagesBase = mode === 'pages' ? '/Chillers-Punch/' : '/';
   return {
+    base: pagesBase,
     plugins: [
+      // Public-directory paths embedded in JSX/data/template literals are not imports.
+      // Prefix only application source asset literals in the Pages build.
+      {
+        name: 'pages-public-asset-paths',
+        enforce: 'pre',
+        transform(code, id) {
+          if (pagesBase === '/' || !/[/\\]src[/\\]/.test(id) || !/\.tsx?$/.test(id) || id.endsWith('.test.ts')) return;
+          return code.replace(/(["'`])\/assets\//g, (_, quote) => quote + pagesBase + 'assets/');
+        },
+      },
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
