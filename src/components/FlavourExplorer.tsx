@@ -336,7 +336,7 @@ export const FlavourExplorer: React.FC = () => {
 
                 <Link
                   to="/where-to-buy"
-                  className={`inline-flex min-h-[48px] items-center px-5 py-3 text-sm font-bold tracking-wider uppercase sm:whitespace-nowrap transition-colors active:scale-[0.98] ${
+                  className={`inline-flex min-h-[48px] items-center px-5 py-3 text-sm font-bold tracking-wider uppercase sm:whitespace-nowrap transition-[border-color,transform] active:scale-[0.98] ${
                     usesDarkInk
                       ? 'border border-[#0b0b0d]/35 bg-white text-[#0b0b0d] hover:bg-[#0b0b0d] hover:text-white'
                       : 'border border-white/45 bg-[#0b0b0d] text-white hover:bg-[#1e1e24]'
