@@ -27,10 +27,10 @@ export const OurStorySection: React.FC = () => {
       data-focus-surface="dark"
       className="border-b border-white/15 bg-[#0b0b0d] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto min-w-0 max-w-7xl [overflow-wrap:anywhere]">
         {/* Top Monumental Editorial Statement */}
-        <div className="grid gap-8 border-b border-white/15 pb-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+        <div className="grid min-w-0 grid-cols-1 gap-8 border-b border-white/15 pb-12 lg:grid-cols-12 lg:items-end">
+          <div className="min-w-0 lg:col-span-7">
             <p className="font-mono-spec text-xs font-semibold tracking-widest text-[#f7c61f] uppercase">
               Our Story · South African Entrepreneurship
             </p>
@@ -43,7 +43,7 @@ export const OurStorySection: React.FC = () => {
             </KineticHeadline>
           </div>
 
-          <EditorialReveal delay={0.08} className="lg:col-span-5">
+          <EditorialReveal delay={0.08} className="min-w-0 lg:col-span-5">
             <blockquote className="text-base leading-relaxed text-neutral-300 italic lg:text-lg">
               “When you have Chillers Punch in your hands: you have a piece of history in your
               hands. You have a piece of the journey in your hands.”
@@ -52,11 +52,11 @@ export const OurStorySection: React.FC = () => {
         </div>
 
         {/* Asymmetric Editorial Proof + Hairline Chapter Timeline */}
-        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="mt-12 grid min-w-0 grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Verified SASMA 2024 Milestone Spotlight (5 cols) */}
           <motion.div
             style={enableScrollParallax ? { y: spotlightY } : undefined}
-            className="lg:col-span-5"
+            className="min-w-0 lg:col-span-5"
           >
             <div className="flex flex-col gap-5 sm:flex-row lg:flex-col">
               {/* Masked Editorial Media Reveal */}
@@ -102,7 +102,7 @@ export const OurStorySection: React.FC = () => {
             <div className="mt-8">
               <Link
                 to="/our-story"
-                className="group inline-flex min-h-[48px] items-center gap-2 bg-[#f7c61f] px-6 py-3 text-sm font-bold text-[#0b0b0d] uppercase transition-colors hover:bg-white active:scale-[0.98]"
+                className="group inline-flex min-h-[48px] max-w-full items-center gap-2 bg-[#f7c61f] px-6 py-3 text-sm font-bold text-[#0b0b0d] uppercase transition-colors hover:bg-white active:scale-[0.98]"
               >
                 Read the Full Story
                 <ArrowRight
@@ -114,7 +114,7 @@ export const OurStorySection: React.FC = () => {
           </motion.div>
 
           {/* Right Clean Editorial Chapters (7 cols) with Staggered Reveals */}
-          <div className="divide-y divide-white/15 border-t border-white/15 lg:col-span-7">
+          <div className="min-w-0 divide-y divide-white/15 border-t border-white/15 lg:col-span-7">
             {STORY_PILLARS.map((pillar, index) => (
               <motion.div
                 key={pillar.number}
@@ -126,14 +126,14 @@ export const OurStorySection: React.FC = () => {
                   delay: allowEntrance ? index * 0.05 : 0,
                   ease: MOTION_EASE.editorial,
                 }}
-                className="grid gap-4 py-8 sm:grid-cols-12"
+                className="grid min-w-0 grid-cols-1 gap-4 py-8 sm:grid-cols-12"
               >
                 <div className="sm:col-span-2">
                   <span className="font-mono-spec text-2xl font-bold text-[#f7c61f]">
                     {pillar.number}.
                   </span>
                 </div>
-                <div className="sm:col-span-10">
+                <div className="min-w-0 sm:col-span-10">
                   <h3 className="font-display text-2xl font-bold tracking-wide text-white uppercase sm:text-3xl">
                     {pillar.title}
                   </h3>
