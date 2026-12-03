@@ -162,6 +162,34 @@ try {
       await verifyInkFields(`catalogue ${width}`);
     });
   }
+
+  if(base.pathname !== '/'){
+    const prefix=base.pathname.replace(/\/$/,'')+'/';
+    for(const width of [390,1440])await record(`Pages ${width}px rendered image loading and repository URLs`,async()=>{
+      await page.setViewportSize({width,height:900});
+      for(const route of ['/', '/products',...slugs.map(s=>'/products/'+s)]){
+        await page.goto(origin+route);await page.waitForSelector('main h1');
+        const result=await page.evaluate(async prefix=>{
+          const imgs=[...document.querySelectorAll('img')];
+          const failures=[];
+          for(const img of imgs){
+            img.loading='eager';
+            for(const candidate of [img.getAttribute('src'),...(img.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(/\s+/)[0])].filter(Boolean)){
+              const url=new URL(candidate,location.href);
+              if(url.origin===location.origin&&!url.pathname.startsWith(prefix))failures.push({candidate,reason:'outside repository path'});
+            }
+            try{await img.decode();if(!img.naturalWidth)failures.push({src:img.currentSrc,reason:'zero width'});}
+            catch{failures.push({src:img.currentSrc,reason:'decode failed'});}
+          }
+          const icon=document.querySelector('link[rel="icon"]');
+          if(icon&&!new URL(icon.href).pathname.startsWith(prefix))failures.push({src:icon.href,reason:'favicon outside repository'});
+          return {count:imgs.length,failures};
+        },prefix);
+        assert.ok(result.count>0,route+': missing images');
+        assert.deepEqual(result.failures,[],route+': '+JSON.stringify(result.failures));
+      }
+    });
+  }
   await record('uncaught application errors',async()=>assert.deepEqual(pageErrors,[]));
   await context.close();
 } finally {await browser.close();writeFileSync(new URL('browser-results.json',output),JSON.stringify({scope:'Local functional checks with external requests blocked. Not a performance or WCAG certification.',results,pageErrors,a11yResults},null,2));}
