@@ -12,7 +12,17 @@ const failures = [], results = [], pageErrors = [], a11yResults = [];
 const {createRequire}=await import('node:module');
 const require=createRequire(import.meta.url);
 const axePath=require.resolve('axe-core/axe.min.js');
-const record = async (name, fn) => {try {await fn();results.push({name,status:'pass'});} catch(e){failures.push(name);results.push({name,status:'fail',message:String(e)});}};
+const record = async (name, fn) => {
+  try {
+    await fn();
+    results.push({name,status:'pass'});
+  } catch(e) {
+    failures.push(name);
+    const message=String(e);
+    results.push({name,status:'fail',message});
+    console.error('[FAIL] '+JSON.stringify({name,message}));
+  }
+};
 const output = new URL('../qa-output/',import.meta.url);mkdirSync(output,{recursive:true});
 const slugs=['peach-and-mango','ice-citrus-twist','mzansi-sunrise','tequila-sunrise-zero'];
 const routes=['/','/products',...slugs.map(s=>`/products/${s}`),'/our-story','/for-the-chillers','/sip-n-chill','/where-to-buy','/contact','/responsible-drinking','/privacy-policy','/products/invalid','/invalid-route'];
@@ -99,5 +109,14 @@ try {
   await record('uncaught application errors',async()=>assert.deepEqual(pageErrors,[]));
   await context.close();
 } finally {await browser.close();writeFileSync(new URL('browser-results.json',output),JSON.stringify({scope:'Local functional checks with external requests blocked. Not a performance or WCAG certification.',results,pageErrors,a11yResults},null,2));}
+for (const result of a11yResults) {
+  for (const violation of result.violations) {
+    console.error('[AXE] '+JSON.stringify({page:result.name,...violation}));
+  }
+  for (const incomplete of result.incomplete) {
+    console.log('[AXE MANUAL REVIEW] '+JSON.stringify({page:result.name,...incomplete}));
+  }
+}
+for (const error of pageErrors) console.error('[PAGE ERROR] '+JSON.stringify(error));
 console.log(`${results.length-failures.length}/${results.length} browser assertions passed; ${failures.length} failed`);
 if(failures.length) process.exitCode=1;
