@@ -249,7 +249,7 @@ export const FlavourExplorer: React.FC = () => {
             </div>
 
             {/* Expressive Editorial Column (Instant legible ink & immediate DOM state) */}
-            <div className={stageConfig.textPositionClass}>
+            <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className={`min-w-0 px-2 py-3 sm:px-4 ${stageConfig.textPositionClass}`}>
               <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <span
                   className={`inline-flex items-center gap-2 px-3 py-1 text-xs font-bold uppercase ${
@@ -263,7 +263,7 @@ export const FlavourExplorer: React.FC = () => {
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {activeFlavour.alcoholLabel}
                 </span>
-                <span className="font-mono-spec text-xs font-semibold uppercase opacity-90">
+                <span className="font-mono-spec text-xs font-semibold uppercase ">
                   {stageConfig.worldLabel}
                 </span>
               </div>
@@ -293,7 +293,7 @@ export const FlavourExplorer: React.FC = () => {
               {/* Consistent Specification Ledger */}
               <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-current/25 py-5 sm:grid-cols-3">
                 <div>
-                  <dt className="font-mono-spec text-xs font-semibold uppercase opacity-80">
+                  <dt className="font-mono-spec text-xs font-semibold uppercase ">
                     Can Volume
                   </dt>
                   <dd className="font-mono-spec mt-1 text-2xl font-bold">
@@ -301,7 +301,7 @@ export const FlavourExplorer: React.FC = () => {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono-spec text-xs font-semibold uppercase opacity-80">
+                  <dt className="font-mono-spec text-xs font-semibold uppercase ">
                     Alcohol Content
                   </dt>
                   <dd className="font-mono-spec mt-1 text-2xl font-bold">
@@ -309,7 +309,7 @@ export const FlavourExplorer: React.FC = () => {
                   </dd>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <dt className="font-mono-spec text-xs font-semibold uppercase opacity-80">
+                  <dt className="font-mono-spec text-xs font-semibold uppercase ">
                     Tasting Notes
                   </dt>
                   <dd className="mt-1 text-sm font-semibold">
@@ -339,7 +339,7 @@ export const FlavourExplorer: React.FC = () => {
                   className={`inline-flex min-h-[48px] items-center px-5 py-3 text-sm font-bold tracking-wider uppercase sm:whitespace-nowrap transition-colors active:scale-[0.98] ${
                     usesDarkInk
                       ? 'border border-[#0b0b0d]/35 bg-white text-[#0b0b0d] hover:bg-[#0b0b0d] hover:text-white'
-                      : 'border border-white/45 bg-[#0b0b0d]/35 text-white hover:bg-white hover:text-[#0b0b0d]'
+                      : 'border border-white/45 bg-[#0b0b0d] text-white hover:bg-[#1e1e24]'
                   }`}
                 >
                   Find Stockists
