@@ -140,7 +140,7 @@ class RouteErrorBoundary extends React.Component<{children: React.ReactNode; pat
         <p className="mt-4">Please reload the page or return to the homepage.</p>
         <div className="mt-6 flex flex-wrap gap-4">
           <button type="button" onClick={() => window.location.reload()} className="min-h-[44px] bg-[#0b0b0d] px-5 py-3 font-bold text-white">Reload page</button>
-          <a href="/" className="inline-flex min-h-[44px] items-center border px-5 py-3 font-bold">Return to homepage</a>
+          <Link to="/" className="inline-flex min-h-[44px] items-center border px-5 py-3 font-bold">Return to homepage</Link>
         </div>
       </section>
     );
@@ -277,7 +277,7 @@ const AppShell: React.FC = () => {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AgeGateProvider>
         <MotionPreferenceProvider>
           <FlavourThemeProvider>
