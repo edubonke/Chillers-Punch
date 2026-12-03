@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
         enforce: 'pre',
         transform(code, id) {
           if (pagesBase === '/' || !/[/\\]src[/\\]/.test(id) || !/\.tsx?$/.test(id) || id.endsWith('.test.ts')) return;
-          return code.replace(/(["'`])\/assets\//g, (_, quote) => quote + pagesBase + 'assets/');
+          return code.replace(/(["'`]|,\s+)\/assets\//g, (_, prefix) => prefix + pagesBase + 'assets/');
         },
       },
       react(),
