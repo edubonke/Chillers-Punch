@@ -1,0 +1,104 @@
+name: Application QA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'bun.lock'
+      - 'index.html'
+      - 'vite.config.*'
+      - 'tsconfig*.json'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'bun.lock'
+      - 'index.html'
+      - 'vite.config.*'
+      - 'tsconfig*.json'
+      - '.github/workflows/qa.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm application source is present
+        run: |
+          test -f package.json && test -f src/App.tsx || {
+            echo "::error::Import the complete application source before running QA."
+            exit 1
+          }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        id: deps
+        run: |
+          if test -f package-lock.json; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+      - name: Static source checks
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run audit:static
+      - name: TypeScript check
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run lint
+      - name: Strict TypeScript check
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run lint:strict
+      - name: Logic regression tests
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm test
+      - name: Dependency vulnerability assessment
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm audit --audit-level=high
+      - name: Production build
+        id: build
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npm run build
+      - name: Install Chromium for browser QA
+        id: browser
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Run local preview and browser acceptance suite
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        env:
+          TEST_ORIGIN: http://127.0.0.1:4173
+        run: |
+          mkdir -p qa-output
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >qa-output/preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "$TEST_ORIGIN" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent "$TEST_ORIGIN" >/dev/null
+          npm run test:browser
+      - name: Upload private QA evidence
+        if: ${{ always() && github.event.repository.private == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-qa-evidence
+          path: qa-output/
+          if-no-files-found: ignore
+          retention-days: 7
