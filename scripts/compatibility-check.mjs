@@ -109,7 +109,7 @@ try{
   });
   for(const width of [320,390,768,1366])await record('reflow '+width+' CSS px',async()=>{
     await page.setViewportSize({width,height:width<600?844:900});
-    for(const route of routes){await go(route);const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);assert.ok(overflow<=1,route+' overflow '+overflow);}
+    for(const route of routes){await go(route);const layout=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return {overflow:document.documentElement.scrollWidth-width,offenders:[...document.querySelectorAll('main *')].map(el=>({el,r:el.getBoundingClientRect()})).filter(({el,r})=>r.width>0&&r.right>width+1&&!el.closest('[aria-hidden=true]')).map(({el,r})=>({tag:el.tagName,className:typeof el.className==='string'?el.className.slice(0,180):'',right:Math.round(r.right),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth})).slice(0,20)};});assert.ok(layout.overflow<=1,route+' '+JSON.stringify(layout));}
   });
   for(const route of ['/','/products','/products/peach-and-mango','/contact','/privacy-policy'])await record('axe '+route,async()=>{
     await page.setViewportSize({width:1440,height:900});await go(route);await inspectAxe(route);
