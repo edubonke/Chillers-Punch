@@ -47,7 +47,7 @@ export const ProductDiscoverySection: React.FC = () => {
 
           <Link
             to="/products"
-            className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#0b0b0d] underline decoration-[#e8561a] decoration-2 underline-offset-4 hover:text-[#e8561a]"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#0b0b0d] underline decoration-[#e8561a] decoration-2 underline-offset-4 hover:text-[#a6380b]"
           >
             View Full Product Catalogue
             <ArrowUpRight
@@ -69,7 +69,7 @@ export const ProductDiscoverySection: React.FC = () => {
                 color: flagshipInk,
               }}
             >
-              <div className="relative z-10 flex items-center justify-between text-xs font-semibold">
+              <div data-contrast-surface style={{ backgroundColor: flagship.theme.bg }} className="relative z-20 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
                 <span className="font-mono-spec uppercase">
                   01 · {flagship.isAlcoholic ? 'Alcoholic 18+' : 'Zero Alcohol'}
                 </span>
@@ -90,11 +90,11 @@ export const ProductDiscoverySection: React.FC = () => {
                 />
               </motion.div>
 
-              <div className="relative z-10 border-t border-current/20 pt-5">
+              <div data-contrast-surface style={{ backgroundColor: flagship.theme.bg }} className="relative z-20 border-t border-current/20 pt-5">
                 <h3 className="font-display text-4xl leading-none font-extrabold uppercase sm:text-5xl">
                   {flagship.name}
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed opacity-95">
+                <p className="mt-3 max-w-md text-sm leading-relaxed">
                   {flagship.description}
                 </p>
                 <Link
@@ -159,7 +159,7 @@ export const ProductDiscoverySection: React.FC = () => {
 
                   <Link
                     to={`/products/${product.slug}`}
-                    className="group/link mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold tracking-wider text-[#0b0b0d] uppercase underline decoration-[#e8561a] decoration-2 underline-offset-4 hover:text-[#e8561a]"
+                    className="group/link mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold tracking-wider text-[#0b0b0d] uppercase underline decoration-[#e8561a] decoration-2 underline-offset-4 hover:text-[#a6380b]"
                   >
                     Open {product.shortName}
                     <ArrowUpRight
