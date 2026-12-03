@@ -12,6 +12,7 @@ on:
       - 'index.html'
       - 'vite.config.*'
       - 'tsconfig*.json'
+      - '.github/workflows/qa.yml'
   pull_request:
     paths:
       - 'src/**'
@@ -94,6 +95,25 @@ jobs:
           done
           curl --fail --silent "$TEST_ORIGIN" >/dev/null
           npm run test:browser
+      - name: Install Lighthouse measurement tools
+        id: lighthouse_deps
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: npm install --no-save --package-lock=false playwright lighthouse puppeteer-core
+      - name: Measure local age-gate and eligible homepage performance
+        if: ${{ !cancelled() && steps.lighthouse_deps.outcome == 'success' }}
+        env:
+          TEST_ORIGIN: http://127.0.0.1:4173
+        run: |
+          mkdir -p qa-output
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >qa-output/lighthouse-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "$TEST_ORIGIN" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent "$TEST_ORIGIN" >/dev/null
+          node scripts/lighthouse-check.mjs
       - name: Upload private QA evidence
         if: ${{ always() && github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
