@@ -163,6 +163,30 @@ try {
     });
   }
 
+
+  // Explicitly regress the transient 3.628:1 CTA ink failure in run #28.
+  for(const width of [390,1440])await record(`Atomic themed CTA colors across 12 directed changes at ${width}px`,async()=>{
+    await page.setViewportSize({width,height:900});
+    await page.goto(origin+'/');await page.locator('#hero-heading').waitFor();
+    for(const from of slugs)for(const to of slugs){
+      if(from===to)continue;
+      await page.locator('#flavour-tab-'+from).click();
+      await page.locator('#flavour-tab-'+to).click();
+      for(const name of ['Where to Buy','Find Stockists']){
+        const scope=name==='Where to Buy'?page.locator('.signature-hero'):page.locator('#flavour-stage-panel');
+        const link=scope.getByRole('link',{name,exact:true});
+        const css=await link.evaluate(el=>{
+          const s=getComputedStyle(el);
+          return s.transitionProperty.split(',').map(v=>v.trim());
+        });
+        assert.ok(!css.some(p=>['all','color','background-color'].includes(p)),name+': unsafe interpolated foreground/background '+css.join(','));
+      }
+      for(const delay of [0,100,150]){
+        if(delay)await page.waitForTimeout(delay);
+        await verifyInkFields(`${width}px ${from} -> ${to} +${delay}ms`);
+      }
+    }
+  });
   if(base.pathname !== '/'){
     const prefix=base.pathname.replace(/\/$/,'')+'/';
     for(const width of [390,1440])await record(`Pages ${width}px rendered image loading and repository URLs`,async()=>{
