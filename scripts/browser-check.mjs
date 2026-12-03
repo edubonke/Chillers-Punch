@@ -106,6 +106,62 @@ try {
   for(const route of ['/products',...slugs.map(s=>`/products/${s}`),'/contact','/where-to-buy','/privacy-policy','/invalid-route']) {
     await record(`axe ${route}`,async()=>{await page.goto(origin+route);await page.waitForSelector('main h1');await scanA11y(route);});
   }
+  // 2.7: verify actual computed ink and solid backing, including nested controls.
+  // This is a scoped DOM contrast check, not a pixel/occlusion audit or WCAG certification.
+  const verifyInkFields=async(label)=>{
+    const report=await page.evaluate(()=>{
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      const rgba=s=>{ctx.clearRect(0,0,1,1);ctx.fillStyle='#000';ctx.fillStyle=s;ctx.fillRect(0,0,1,1);return Array.from(ctx.getImageData(0,0,1,1).data);};
+      const lum=rgb=>rgb.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
+      const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+      const over=(fg,bg)=>{const a=fg[3]/255;return [0,1,2].map(i=>fg[i]*a+bg[i]*(1-a)).concat(255);};
+      const failures=[];let checked=0,min=Infinity;
+      for(const field of document.querySelectorAll('[data-contrast-surface]')){
+        if(!field.getClientRects().length)continue;
+        const base=rgba(getComputedStyle(field).backgroundColor);
+        if(base[3]!==255){failures.push({field:field.tagName,reason:'not opaque'});continue;}
+        const walker=document.createTreeWalker(field,NodeFilter.SHOW_TEXT);
+        while(walker.nextNode()){
+          const node=walker.currentNode,el=node.parentElement;
+          if(!node.textContent.trim()||!el||el.closest('[data-contrast-surface]')!==field||el.closest('svg,button:disabled,[hidden]'))continue;
+          const range=document.createRange();range.selectNodeContents(node);
+          if(!range.getClientRects().length||getComputedStyle(el).visibility!=='visible')continue;
+          let bg=base;const ancestors=[];let opacity=1;
+          for(let p=el;p&&p!==field;p=p.parentElement)ancestors.push(p);
+          for(const p of ancestors.reverse()){
+            const style=getComputedStyle(p);bg=over(rgba(style.backgroundColor),bg);opacity*=Number(style.opacity);
+          }
+          const fg=rgba(getComputedStyle(el).color);fg[3]*=opacity*Number(getComputedStyle(field).opacity);
+          const ratio=contrast(over(fg,bg),bg);checked++;min=Math.min(min,ratio);
+          if(ratio<4.5)failures.push({text:node.textContent.trim().slice(0,80),ratio:Number(ratio.toFixed(3)),color:getComputedStyle(el).color});
+        }
+      }
+      return {checked,min:checked?Number(min.toFixed(3)):null,failures};
+    });
+    console.log('[INK FIELD] '+JSON.stringify({label,...report}));
+    assert.ok(report.checked>0,label+': no visible text checked');
+    assert.deepEqual(report.failures,[],label+': protected text must reach 4.5:1');
+  };
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:width===390?844:900});
+    await page.goto(origin+'/');await page.locator('#hero-heading').waitFor();
+    for(const slug of slugs)await record(`2.7 ${width}px home ${slug} protected text`,async()=>{
+      await page.locator('#flavour-tab-'+slug).click();
+      for(const delay of [0,150,550]){
+        if(delay)await page.waitForTimeout(delay);
+        await verifyInkFields(`home ${width} ${slug} +${delay}ms`);
+      }
+    });
+    for(const slug of slugs)await record(`2.7 ${width}px detail ${slug} protected text`,async()=>{
+      await page.goto(origin+'/products/'+slug);await page.waitForSelector('main h1');await page.waitForTimeout(650);
+      await verifyInkFields(`detail ${width} ${slug}`);
+    });
+    await record(`2.7 ${width}px catalogue protected text`,async()=>{
+      await page.goto(origin+'/products');await page.waitForSelector('main h1');await page.waitForTimeout(650);
+      await verifyInkFields(`catalogue ${width}`);
+    });
+  }
   await record('uncaught application errors',async()=>assert.deepEqual(pageErrors,[]));
   await context.close();
 } finally {await browser.close();writeFileSync(new URL('browser-results.json',output),JSON.stringify({scope:'Local functional checks with external requests blocked. Not a performance or WCAG certification.',results,pageErrors,a11yResults},null,2));}
