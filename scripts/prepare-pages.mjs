@@ -8,7 +8,7 @@ assert.ok(html.includes(base+'assets/'),'Expected repository-scoped compiled ass
 assert.ok(html.includes('noindex, nofollow, noarchive'),'Preserve concept indexing restriction');
 for (const file of readdirSync(resolve(root,'assets'),{recursive:true}).filter(f=>/\.(js|css)$/.test(f))) {
   const code=readFileSync(resolve(root,'assets',file),'utf8');
-  assert.ok(!/["'\x60]\/assets\/(official|derived)\//.test(code),'Unprefixed public assets in '+file);
+  assert.ok(!/(?:["'\x60]|,\s+)\/assets\/(official|derived)\//.test(code),'Unprefixed public assets in '+file);
 }
 const routes=['products','products/peach-and-mango','products/ice-citrus-twist','products/mzansi-sunrise','products/tequila-sunrise-zero','our-story','for-the-chillers','sip-n-chill','where-to-buy','contact','responsible-drinking','privacy-policy'];
 for(const route of routes){
