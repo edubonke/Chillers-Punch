@@ -190,6 +190,44 @@ try {
       }
     });
   }
+
+  // Regression from the published 1366px desktop screenshot: the heading focus
+  // rectangle and artwork/copy collision must not reappear after flavour changes.
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const [width,height] of [[1024,640],[1366,600],[1440,900],[1920,1080]]){
+    await record(`Hero desktop ${width}x${height} composition and control focus`,async()=>{
+      await page.setViewportSize({width,height});await page.goto(origin+'/');
+      await page.locator('#hero-heading').waitFor();
+      await page.evaluate(()=>document.fonts.ready);
+      for(const slug of slugs){
+        // Use actual shared hero selector; no direct theme-state manipulation.
+        await page.locator('[aria-label="Switch hero flavour"] button').nth(slugs.indexOf(slug)).click();
+        await page.evaluate(()=>window.scrollTo(0,0));
+        const result=await page.locator('.signature-hero').evaluate(async el=>{
+          const box=s=>el.querySelector(s).getBoundingClientRect();
+          const can=el.querySelector('.signature-hero-can');await can.decode();
+          const hero=el.getBoundingClientRect(),heading=box('#hero-heading'),copy=box('.signature-hero-copy');
+          const product=box('.signature-hero-product'),image=can.getBoundingClientRect(),badge=box('.signature-hero-badge');
+          const fields=[...el.querySelectorAll('[data-contrast-surface]')];
+          const top=fields[0].getBoundingClientRect(),bottom=fields.at(-1).getBoundingClientRect();
+          const overlaps=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
+          const h=el.querySelector('#hero-heading');h.focus({preventScroll:true});
+          const headingStyle=getComputedStyle(h);
+          return {copyClear:!overlaps(heading,image)&&!overlaps(copy,image)&&!overlaps(heading,badge)&&!overlaps(copy,badge),
+            badgeClear:badge.top>=top.bottom-1&&badge.bottom<=bottom.top+1,
+            productContained:image.top>=top.bottom-1&&image.bottom<=bottom.top+1&&image.left>=hero.left&&image.right<=hero.right,
+            productColumn:product.left>=copy.right-1,headingRing:headingStyle.outlineStyle!=='none'||headingStyle.boxShadow!=='none',
+            artworkMasked:getComputedStyle(el.querySelector('.signature-hero-art')).maskImage!=='none'};
+        });
+        assert.ok(result.copyClear&&result.badgeClear&&result.productContained&&result.productColumn&&result.artworkMasked&&!result.headingRing,slug+': '+JSON.stringify(result));
+      }
+      // Actual keyboard input must still render a visible focus indicator on a control.
+      await page.keyboard.press('Tab');
+      const focus=await page.evaluate(()=>{const el=document.activeElement,s=getComputedStyle(el);return {interactive:el.matches('a,button,input,select,textarea'),visible:s.outlineStyle!=='none'||s.boxShadow!=='none'};});
+      assert.ok(focus.interactive&&focus.visible,JSON.stringify(focus));
+    });
+  }
+  await page.emulateMedia({reducedMotion:'no-preference'});
   await record('uncaught application errors',async()=>assert.deepEqual(pageErrors,[]));
   await context.close();
 } finally {await browser.close();writeFileSync(new URL('browser-results.json',output),JSON.stringify({scope:'Local functional checks with external requests blocked. Not a performance or WCAG certification.',results,pageErrors,a11yResults},null,2));}
