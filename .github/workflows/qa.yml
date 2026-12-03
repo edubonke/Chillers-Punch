@@ -35,7 +35,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Confirm application source is present
@@ -138,6 +138,25 @@ jobs:
             curl --fail --silent "$TEST_ORIGIN/${asset#dist/}" >/dev/null
           done
           npm run test:browser
+      - name: Install Firefox and WebKit for compatibility audit
+        run: npx playwright install --with-deps firefox webkit
+      - name: Run release compatibility checks on the tested Pages build
+        env:
+          TEST_ORIGIN: http://127.0.0.1:4174/Chillers-Punch
+        run: |
+          python3 scripts/pages-preview.py dist >qa-output/compat-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --location "$TEST_ORIGIN/" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --location "$TEST_ORIGIN/" >/dev/null
+          failed=0
+          for engine in chromium firefox webkit; do
+            BROWSER_ENGINE="$engine" node scripts/compatibility-check.mjs || failed=1
+          done
+          exit "$failed"
       - name: Upload tested Pages distribution
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
