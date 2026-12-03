@@ -160,10 +160,10 @@ export const ProductDetailPage: React.FC = () => {
         )}
 
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-current/20 pb-4">
+          <div data-contrast-surface style={{ backgroundColor: product.theme.bg }} className="flex flex-wrap items-center justify-between gap-4 border-b border-current/20 px-2 py-3">
             <Link
               to="/products"
-              className="group inline-flex min-h-[44px] items-center gap-2 text-xs font-bold tracking-wider uppercase underline underline-offset-4 hover:opacity-80"
+              className="group inline-flex min-h-[44px] items-center gap-2 text-xs font-bold tracking-wider uppercase underline underline-offset-4 "
             >
               <ArrowLeft
                 className="h-4 w-4 transition-transform duration-150 group-hover:-translate-x-1"
@@ -173,7 +173,7 @@ export const ProductDetailPage: React.FC = () => {
             </Link>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono-spec text-xs font-semibold uppercase opacity-90">
+              <span className="font-mono-spec text-xs font-semibold uppercase ">
                 {product.category} · {product.volume}
               </span>
               <MotionToggleButton surface={usesDarkInk ? 'light' : 'dark'} />
@@ -224,7 +224,7 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Expressive Typographic Details */}
-            <div className={layout.copyColClass}>
+            <div data-contrast-surface style={{ backgroundColor: product.theme.bg }} className={`min-w-0 px-2 py-3 sm:px-4 ${layout.copyColClass}`}>
               <div className="mb-4 flex flex-wrap items-center gap-3">
                 <span
                   className={`inline-flex items-center gap-2 px-3 py-1 text-xs font-bold uppercase ${
@@ -261,19 +261,19 @@ export const ProductDetailPage: React.FC = () => {
               {/* Consistent Specification Strip */}
               <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-current/25 py-5 sm:grid-cols-3">
                 <div>
-                  <dt className="font-mono-spec text-xs font-semibold uppercase opacity-80">
+                  <dt className="font-mono-spec text-xs font-semibold uppercase ">
                     Can Volume
                   </dt>
                   <dd className="font-mono-spec mt-1 text-2xl font-bold">{product.volume}</dd>
                 </div>
                 <div>
-                  <dt className="font-mono-spec text-xs font-semibold uppercase opacity-80">
+                  <dt className="font-mono-spec text-xs font-semibold uppercase ">
                     Alcohol Content
                   </dt>
                   <dd className="font-mono-spec mt-1 text-2xl font-bold">{product.abv}</dd>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <dt className="font-mono-spec text-xs font-semibold uppercase opacity-80">
+                  <dt className="font-mono-spec text-xs font-semibold uppercase ">
                     Flavour Notes
                   </dt>
                   <dd className="mt-1 text-sm font-semibold">
@@ -307,7 +307,7 @@ export const ProductDetailPage: React.FC = () => {
                   className={`inline-flex min-h-[48px] items-center px-5 py-3 text-sm font-bold uppercase sm:whitespace-nowrap transition-colors active:scale-[0.98] ${
                     usesDarkInk
                       ? 'border border-[#0b0b0d]/35 bg-white text-[#0b0b0d] hover:bg-[#0b0b0d] hover:text-white'
-                      : 'border border-white/45 bg-[#0b0b0d]/35 text-white hover:bg-white hover:text-[#0b0b0d]'
+                      : 'border border-white/45 bg-[#0b0b0d] text-white hover:bg-[#1e1e24]'
                   }`}
                 >
                   Responsible Drinking
