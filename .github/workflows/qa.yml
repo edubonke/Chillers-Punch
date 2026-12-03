@@ -114,6 +114,35 @@ jobs:
           done
           curl --fail --silent "$TEST_ORIGIN" >/dev/null
           node scripts/lighthouse-check.mjs
+      - name: Build GitHub Pages distribution
+        run: |
+          npm run build -- --mode pages
+          node scripts/prepare-pages.mjs
+      - name: Test actual static Pages directory and asset behavior
+        env:
+          TEST_ORIGIN: http://127.0.0.1:4174/Chillers-Punch
+        run: |
+          python3 scripts/pages-preview.py dist >qa-output/pages-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --location "$TEST_ORIGIN/" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --location "$TEST_ORIGIN/" >/dev/null
+          for route in products products/peach-and-mango products/ice-citrus-twist products/mzansi-sunrise products/tequila-sunrise-zero our-story for-the-chillers sip-n-chill where-to-buy contact responsible-drinking privacy-policy; do
+            curl --fail --silent --location "$TEST_ORIGIN/$route/" >/dev/null
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$TEST_ORIGIN/invalid-route")" = 404
+          for asset in dist/assets/official/* dist/assets/derived/*; do
+            curl --fail --silent "$TEST_ORIGIN/${asset#dist/}" >/dev/null
+          done
+          npm run test:browser
+      - name: Upload tested Pages distribution
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
       - name: Upload private QA evidence
         if: ${{ always() && github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
@@ -122,3 +151,21 @@ jobs:
           path: qa-output/
           if-no-files-found: ignore
           retention-days: 7
+
+  deploy-pages:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy verified distribution
+        id: deployment
+        uses: actions/deploy-pages@v4
