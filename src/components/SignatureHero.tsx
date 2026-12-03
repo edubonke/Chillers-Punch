@@ -82,8 +82,8 @@ export const SignatureHero: React.FC = () => {
     : 'bg-[#f7c61f] text-[#0b0b0d] hover:bg-white';
 
   const secondaryCtaClasses = usesDarkInk
-    ? 'border border-[#0b0b0d]/35 bg-white/90 text-[#0b0b0d] hover:bg-white'
-    : 'border border-white/45 bg-[#0b0b0d]/35 text-white hover:bg-white hover:text-[#0b0b0d]';
+    ? 'border border-[#0b0b0d]/35 bg-white text-[#0b0b0d] hover:bg-[#f7f6f2]'
+    : 'border border-white/45 bg-[#0b0b0d] text-white hover:bg-[#1e1e24]';
 
   return (
     <section
@@ -115,7 +115,7 @@ export const SignatureHero: React.FC = () => {
 
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between px-4 pt-5 pb-7 sm:px-6 lg:min-h-[min(86vh,780px)] lg:px-8 lg:pt-8 lg:pb-9">
         {/* Top Editorial Ledger Strip */}
-        <div className="flex items-center justify-between gap-3 border-b border-current/20 pb-3 text-xs font-semibold">
+        <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="relative z-30 flex items-center justify-between gap-3 border-b border-current/20 px-1 py-2 text-xs font-semibold">
           <span className="font-mono-spec whitespace-nowrap tracking-wider uppercase">
             South Africa <span className="hidden sm:inline">· Est. 2023 </span>· 18+
           </span>
@@ -185,12 +185,14 @@ export const SignatureHero: React.FC = () => {
           <motion.div
             data-motion-layer="typography"
             style={allowScrollDepth ? { y: scrollTypeY } : undefined}
-            className="relative z-10"
+            className="relative z-30"
           >
             <h1
               id="hero-heading"
               tabIndex={-1}
-              className="font-display text-[clamp(2.5rem,11vw,4.15rem)] leading-[0.88] font-extrabold tracking-tight uppercase lg:max-w-[78%] lg:text-[clamp(5.2rem,8.4vw,8.25rem)]"
+              data-contrast-surface
+              style={{ backgroundColor: activeFlavour.theme.bg }}
+              className="font-display w-fit max-w-full px-1 py-1 text-[clamp(2.5rem,11vw,4.15rem)] leading-[0.9] font-extrabold tracking-tight uppercase lg:max-w-[62%] lg:text-[clamp(4.4rem,7vw,7rem)]"
             >
               <span className="block">Made For</span>
               <span className="block italic">The Chillers.</span>
@@ -217,7 +219,7 @@ export const SignatureHero: React.FC = () => {
               />
             </motion.div>
 
-            <div className="col-span-6 flex flex-col items-start gap-2">
+            <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="col-span-6 flex min-w-0 flex-col items-start gap-2 px-1 py-2 [overflow-wrap:anywhere]">
               <div className="inline-block bg-[#0b0b0d] px-2.5 py-1">
                 <img
                   src="/assets/official/he-ndaaa.webp"
@@ -231,23 +233,23 @@ export const SignatureHero: React.FC = () => {
               <p className="font-display text-2xl leading-none font-extrabold uppercase">
                 {activeFlavour.name}
               </p>
-              <p className="font-mono-spec text-xs font-semibold opacity-90">
+              <p className="font-mono-spec text-xs font-semibold ">
                 {activeFlavour.volume} · {activeFlavour.abv}
               </p>
-              <p className="text-xs leading-snug opacity-95 sm:text-sm">
+              <p className="text-xs leading-snug  sm:text-sm">
                 {activeFlavour.tagline}
               </p>
             </div>
           </div>
 
           {/* Editorial Statement + Immediately Interactive Primary Actions */}
-          <div className="relative z-30 mt-5 lg:mt-8">
+          <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="relative z-30 mt-5 px-1 py-2 lg:mt-8 lg:max-w-2xl">
             <p className="hidden text-lg leading-relaxed font-medium lg:block lg:max-w-lg">
               {activeFlavour.tagline} Three 5% ready-to-drink spirit coolers and one crisp
               zero-alcohol pour crafted for South Africa.
             </p>
 
-            <div className="mt-4 hidden flex-wrap items-center gap-x-4 gap-y-1 font-mono-spec text-xs font-semibold uppercase opacity-90 lg:flex">
+            <div className="mt-4 hidden flex-wrap items-center gap-x-4 gap-y-1 font-mono-spec text-xs font-semibold uppercase  lg:flex">
               <span>{activeFlavour.name}</span>
               <span aria-hidden="true">·</span>
               <span>{activeFlavour.volume}</span>
@@ -281,7 +283,7 @@ export const SignatureHero: React.FC = () => {
 
               <Link
                 to={`/products/${activeFlavour.slug}`}
-                className="group hidden min-h-[44px] items-center gap-1.5 whitespace-nowrap px-2 text-sm font-bold underline underline-offset-4 transition-opacity hover:opacity-80 lg:inline-flex"
+                className="group hidden min-h-[44px] items-center gap-1.5 whitespace-nowrap px-2 text-sm font-bold underline underline-offset-4  lg:inline-flex"
               >
                 Open {activeFlavour.shortName}
                 <ArrowRight
@@ -294,7 +296,7 @@ export const SignatureHero: React.FC = () => {
         </div>
 
         {/* Bottom Flavour Selector & Responsible Drinking Footer Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-current/20 pt-3.5 lg:pt-4">
+        <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-current/20 px-1 pt-3.5 lg:pt-4">
           <div
             className="hidden flex-wrap items-center gap-2 lg:flex"
             role="group"
@@ -308,14 +310,14 @@ export const SignatureHero: React.FC = () => {
                   type="button"
                   onClick={() => selectFlavour(item.id)}
                   aria-pressed={selected}
-                  className={`min-h-[40px] cursor-pointer px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase whitespace-nowrap active:scale-[0.97] ${
+                  className={`min-h-[44px] cursor-pointer px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase whitespace-nowrap active:scale-[0.97] ${
                     selected
                       ? usesDarkInk
                         ? 'bg-[#0b0b0d] text-white'
                         : 'bg-[#f7c61f] text-[#0b0b0d]'
                       : usesDarkInk
-                        ? 'border border-[#0b0b0d]/20 bg-white/85 text-[#0b0b0d] hover:bg-white'
-                        : 'bg-white/15 text-white hover:bg-white/25'
+                        ? 'border border-[#0b0b0d]/20 bg-white text-[#0b0b0d] hover:bg-[#f7f6f2]'
+                        : 'bg-[#0b0b0d] text-white hover:bg-[#1e1e24]'
                   }`}
                 >
                   0{idx + 1} · {item.shortName}
@@ -324,7 +326,7 @@ export const SignatureHero: React.FC = () => {
             })}
           </div>
 
-          <p className="font-mono-spec text-xs font-semibold uppercase opacity-90">
+          <p className="font-mono-spec text-xs font-semibold uppercase ">
             {activeFlavour.isAlcoholic
               ? 'Enjoy Responsibly · Not For Persons Under 18'
               : '0.0% Non-Alcoholic · High Caffeine Content'}
