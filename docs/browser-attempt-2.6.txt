@@ -1,0 +1,13 @@
+
+> chillers-universe@2.6.0 test:browser
+> node scripts/browser-check.mjs
+
+file:///mnt/data/chillers26/scripts/browser-check.mjs:4
+const { chromium } = await import('playwright').catch(() => { throw new Error('Install optional Playwright: npm install --no-save --package-lock=false playwright; npx playwright install chromium'); });
+                                                                    ^
+
+Error: Install optional Playwright: npm install --no-save --package-lock=false playwright; npx playwright install chromium
+    at file:///mnt/data/chillers26/scripts/browser-check.mjs:4:69
+    at async file:///mnt/data/chillers26/scripts/browser-check.mjs:4:22
+
+Node.js v22.16.0

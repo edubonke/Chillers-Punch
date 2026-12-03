@@ -1,0 +1,5 @@
+
+> chillers-universe@2.5.0 test
+> tsx --test src/utils/chillersLogic.test.ts
+
+sh: 1: tsx: not found

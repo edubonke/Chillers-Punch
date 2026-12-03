@@ -1,0 +1,37 @@
+{
+  "baseline": "Chillers_Universe_2.5_Continued_Project.zip",
+  "original_brand_assets_unchanged": 13,
+  "modified_existing_files": [
+    "README.md",
+    "package.json",
+    "scripts/browser-check.mjs",
+    "scripts/check-source.mjs",
+    "src/App.tsx",
+    "src/components/AgeAffirmationGate.tsx",
+    "src/components/Header.tsx",
+    "src/motion/motionTokens.ts",
+    "src/pages/ContactAndLegalPages.tsx",
+    "src/pages/ProductDetailPage.tsx",
+    "src/utils/chillersLogic.test.ts",
+    "src/utils/chillersLogic.ts"
+  ],
+  "new_files_at_comparison": [
+    "docs/asset-browser-attempt-2.6.txt",
+    "docs/asset-browser-check-2.6.txt",
+    "docs/asset-check-2.6.txt",
+    "docs/asset-results-2.6.json",
+    "docs/browser-attempt-2.6.txt",
+    "docs/build-attempt-2.6.txt",
+    "docs/dependency-audit-attempt-2.6.txt",
+    "docs/full-lint-attempt-2.6.txt",
+    "docs/independent-logic-tests-2.6.txt",
+    "docs/install-attempt-2.6.txt",
+    "docs/npm-test-attempt-2.6.txt",
+    "docs/static-source-check-2.6.txt",
+    "docs/strict-attempt-2.6.txt",
+    "docs/strict-logic-check-2.6.txt",
+    "scripts/asset-browser-check.py",
+    "scripts/asset-check.py",
+    "scripts/offline-logic-check.mjs"
+  ]
+}

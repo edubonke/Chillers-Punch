@@ -1,0 +1,5 @@
+
+> chillers-universe@2.5.0 build
+> vite build
+
+sh: 1: vite: not found

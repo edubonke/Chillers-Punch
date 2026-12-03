@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Foundation Tokens */
+  --color-paper: #f7f6f2;
+  --color-paper-warm: #f2efe8;
+  --color-surface: #ffffff;
+  --color-ink: #0b0b0d;
+  --color-ink-muted: #4b4b53;
+  --color-border-subtle: rgba(11, 11, 13, 0.14);
+  --focus-ring-color: #0b0b0d;
+
+  /* Active Flavour Tokens (Default: Peach & Mango) */
+  --flavour-bg: #e8561a;
+  --flavour-bg-secondary: #c8420e;
+  --flavour-surface: #fff6ed;
+  --flavour-ink: #0b0b0d;
+  --flavour-accent: #f7c61f;
+  --flavour-accent-ink: #0b0b0d;
+
+  /* Typography */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Motion Tokens (synced with src/motion/motionTokens.ts) */
+  --motion-button: 140ms;
+  --motion-micro: 200ms;
+  --motion-component: 320ms;
+  --motion-theme: 540ms;
+  --motion-scene: 720ms;
+  --ease-comic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-focus-surface='light'] {
+  --focus-ring-color: #0b0b0d;
+}
+
+[data-focus-surface='dark'] {
+  --focus-ring-color: #f7c61f;
+}
+
+[data-flavour='peach-and-mango'] {
+  --flavour-bg: #e8561a;
+  --flavour-bg-secondary: #c8420e;
+  --flavour-surface: #fff6ed;
+  --flavour-accent: #f7c61f;
+  --flavour-accent-ink: #0b0b0d;
+}
+
+[data-flavour='ice-citrus-twist'] {
+  --flavour-bg: #135796;
+  --flavour-bg-secondary: #0d1b4c;
+  --flavour-surface: #f0f8ff;
+  --flavour-accent: #7cd0f4;
+  --flavour-accent-ink: #0b0b0d;
+}
+
+[data-flavour='mzansi-sunrise'] {
+  --flavour-bg: #c81d34;
+  --flavour-bg-secondary: #8f1123;
+  --flavour-surface: #fff3f5;
+  --flavour-accent: #f7798e;
+  --flavour-accent-ink: #0b0b0d;
+}
+
+[data-flavour='tequila-sunrise-zero'] {
+  --flavour-bg: #eaecef;
+  --flavour-bg-secondary: #d4d8df;
+  --flavour-surface: #ffffff;
+  --flavour-accent: #d92038;
+  --flavour-accent-ink: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  [id],
+  section,
+  h1,
+  h2,
+  h3,
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    scroll-margin-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-spec {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Two-tone context-independent focus ring (>= 5:1 contrast across light, dark, and vivid brand surfaces) */
+  :focus-visible {
+    outline: 3px solid #0b0b0d;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+
+  /* Keep the same black/white two-tone ring on nested light and dark surfaces. */
+
+  [tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+/* Packaging-Derived Graphic Patterns (Used Selectively) */
+.halftone-dots {
+  background-image: radial-gradient(currentColor 1.5px, transparent 1.5px);
+  background-size: 11px 11px;
+}
+
+.halftone-dots-lg {
+  background-image: radial-gradient(currentColor 2.4px, transparent 2.4px);
+  background-size: 18px 18px;
+}
+
+.halftone-radial-mask {
+  mask-image: radial-gradient(circle at 65% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 72%);
+  -webkit-mask-image: radial-gradient(
+    circle at 65% 45%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+
+.comic-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0px,
+    currentColor 5px,
+    transparent 5px,
+    transparent 13px
+  );
+}
+
+.brushed-silver-sheen {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0px,
+    rgba(255, 255, 255, 0.28) 1px,
+    rgba(11, 11, 13, 0.03) 1px,
+    rgba(11, 11, 13, 0.03) 3px
+  );
+}
+
+/* Flavour background & foreground update together atomically; decorative layers animate independently */
+.flavour-transition {
+  transition: border-color 180ms var(--ease-comic);
+}
+
+/* ================================================================
+   FLAVOUR-SPECIFIC LIVE ENVIRONMENTS (GPU transform/opacity only)
+   Paused globally via [data-motion-state] or locally via .env-paused
+   ================================================================ */
+
+@keyframes slow-halftone-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -6px, 0);
+  }
+}
+
+@keyframes peach-sunburst-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2.5deg) scale(1.03);
+  }
+}
+
+@keyframes peach-ribbon-glide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(-18px, 4px, 0) rotate(-5.2deg);
+  }
+}
+
+@keyframes ice-shard-refract {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10px, 6px, 0) scale(1.025);
+  }
+}
+
+@keyframes ice-line-gleam {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(12px, -8px, 0);
+  }
+}
+
+@keyframes sunrise-horizon-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scaleY(1.03);
+  }
+}
+
+@keyframes sunrise-palm-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  50% {
+    transform: translate3d(6px, 0, 0) skewX(-1.2deg);
+  }
+}
+
+@keyframes sunrise-halo-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.42;
+  }
+}
+
+@keyframes zero-sheen-sweep {
+  0%,
+  100% {
+    transform: translate3d(-3%, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(3%, 0, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes zero-slash-pulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-8px, 0, 0);
+  }
+}
+
+.ambient-drift {
+  animation: slow-halftone-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-peach-sunburst {
+  transform-origin: center center;
+  animation: peach-sunburst-sway 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-peach-ribbon {
+  animation: peach-ribbon-glide 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-ice-shards {
+  animation: ice-shard-refract 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-ice-lines {
+  animation: ice-line-gleam 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-sunrise-horizon {
+  transform-origin: bottom center;
+  animation: sunrise-horizon-breathe 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-sunrise-palms {
+  transform-origin: bottom center;
+  animation: sunrise-palm-sway 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-sunrise-halo {
+  animation: sunrise-halo-pulse 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-zero-sheen {
+  animation: zero-sheen-sweep 19s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-zero-slash {
+  animation: zero-slash-pulse 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.env-paused .ambient-layer,
+.is-offscreen .ambient-layer,
+:root[data-motion-state='paused'] .ambient-layer {
+  animation-play-state: paused !important;
+}
+
+:root[data-motion-state='reduced'] .ambient-layer {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-layer {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Keep native scrolling and feedback immediate when motion is paused. */
+:root[data-motion-state='paused'], :root[data-motion-state='reduced'] { scroll-behavior: auto; }
+:root[data-motion-state='paused'] *, :root[data-motion-state='paused'] *::before,
+:root[data-motion-state='paused'] *::after {
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight !important; box-shadow: none !important; }
+}

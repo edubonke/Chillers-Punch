@@ -1,0 +1,10 @@
+import { writeFileSync } from 'node:fs';
+const [originArg, approval] = process.argv.slice(2);
+if (!originArg || approval !== '--approved-production') throw new Error('Usage: npm run sitemap:generate -- https://approved-domain.example --approved-production');
+const origin = new URL(originArg);
+if (origin.protocol !== 'https:' || origin.pathname !== '/' || origin.search || origin.hash || origin.username || origin.password) throw new Error('Supply an HTTPS origin only.');
+const routes = ['/', '/products', '/products/peach-and-mango', '/products/ice-citrus-twist', '/products/mzansi-sunrise', '/products/tequila-sunrise-zero', '/our-story', '/for-the-chillers', '/sip-n-chill', '/where-to-buy', '/contact', '/responsible-drinking', '/privacy-policy'];
+const escape = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + routes.map(route => `  <url><loc>${escape(new URL(route, origin).href)}</loc></url>`).join('\n') + '\n</urlset>\n';
+writeFileSync(new URL('../public/sitemap.xml', import.meta.url), xml);
+console.log('Sitemap generated. This does not change staging no-index controls.');

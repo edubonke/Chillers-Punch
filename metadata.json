@@ -1,0 +1,6 @@
+{
+  "name": "Chillers Punch — The Chillers Universe",
+  "description": "Chillers Punch official digital brand experience: South African ready-to-drink spirit coolers, interactive flavour environments, Our Story, For the Chillers, and Sip N' Chill.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,173 @@
+{
+  "scope": "Pillow image decoding and responsive dimension checks, not browser rendering",
+  "results": [
+    {
+      "asset": "public/assets/derived/ice-citrus-twist-240.webp",
+      "width": 240,
+      "height": 477,
+      "size_bytes": 32316,
+      "sha256": "79bddb231256d37f3cbae9911077b47ca5a209d6c3ea9931626bf4f963dc9b06",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/derived/ice-citrus-twist-360.webp",
+      "width": 360,
+      "height": 715,
+      "size_bytes": 58244,
+      "sha256": "cee0fd86ebb6ba3fdca50b3eef129bbb2ae5e00ed89fe949a7ce0a32537da7eb",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/derived/mzansi-sunrise-240.webp",
+      "width": 240,
+      "height": 377,
+      "size_bytes": 22084,
+      "sha256": "5118b0276876c754ee03cfcc0ae5b95252264ce34d035e218615a7fb3ab5fea6",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/derived/mzansi-sunrise-360.webp",
+      "width": 360,
+      "height": 566,
+      "size_bytes": 39930,
+      "sha256": "47f4b161ab2e5e448c2f31b7924fc5b4798228c1d60f74d94ec7bcdc9e3770f0",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/derived/peach-mango-240.webp",
+      "width": 240,
+      "height": 478,
+      "size_bytes": 36156,
+      "sha256": "bbe7b006acd32dd26482a769460765c4110874a2ac5345ef59a19a140372c562",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/derived/peach-mango-360.webp",
+      "width": 360,
+      "height": 718,
+      "size_bytes": 65824,
+      "sha256": "9d07d748713a9213d66e8b1b0e8dc33a49d3d05ffdb171d23eeca21fb45c20a0",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/derived/tequila-sunrise-zero-240.webp",
+      "width": 240,
+      "height": 476,
+      "size_bytes": 32974,
+      "sha256": "fb41c0eddbcd87db3f3a2bdaebcfadfcda3bf52f7bc3afbe91fbc8eaca4dbe61",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/derived/tequila-sunrise-zero-360.webp",
+      "width": 360,
+      "height": 713,
+      "size_bytes": 60784,
+      "sha256": "e8d4121db90fda4c7b0b8f907f95a667ce5ae308cf9c01c992f626938f7a2325",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/aware-org.webp",
+      "width": 480,
+      "height": 273,
+      "size_bytes": 12096,
+      "sha256": "06a05230546a2d1b167e4beaa459dc76f638f88c40720ec4944e3414bc43c656",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/he-ndaaa.webp",
+      "width": 960,
+      "height": 141,
+      "size_bytes": 10320,
+      "sha256": "2ae1914eb621cc9d8f0de78055a9b9a316064913c3a34010086522338dc6671f",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/ice-citrus-twist.webp",
+      "width": 600,
+      "height": 1192,
+      "size_bytes": 129036,
+      "sha256": "bdfde6ae3eef8cd14145f4adb9844f5572cef429534a54b3177fa7daa30ed490",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/logo-alt.webp",
+      "width": 640,
+      "height": 365,
+      "size_bytes": 16930,
+      "sha256": "91298409ab7811de5768004366237d50423a5632d10d9a863d3ab46f31adc7cb",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/logo.webp",
+      "width": 512,
+      "height": 512,
+      "size_bytes": 21762,
+      "sha256": "6456f7f3dcbff5329bfe4fd5080d1839ec7b4432ccabeaadc71cfe5e8bd2eb30",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/mzansi-sunrise.webp",
+      "width": 600,
+      "height": 943,
+      "size_bytes": 86200,
+      "sha256": "635b754fe8ffa58477edf761a734313686c5a640a0850023ac77566826fd26da",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/peach-mango.webp",
+      "width": 600,
+      "height": 1196,
+      "size_bytes": 147054,
+      "sha256": "7e36e48c7bdd8d7853e698875b1e4c277ab3d5458396ba402e6aae8995580889",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/sasma-2024.webp",
+      "width": 720,
+      "height": 717,
+      "size_bytes": 55062,
+      "sha256": "8deabd7a32bfa4974f0afe38d3d2d9a47baeb12958fbc64b955b9b209f8091b7",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/sip-n-chill-thumb.jpg",
+      "width": 480,
+      "height": 360,
+      "size_bytes": 45245,
+      "sha256": "878bd5ac724e45df3374c9e4b39fd520f9eeda888644aa7f7b2c9a223ddd45ba",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/tequila-sunrise-zero.webp",
+      "width": 600,
+      "height": 1189,
+      "size_bytes": 143424,
+      "sha256": "4618ab98b70dc4e3b2cf29dc1c984e89a879e739f7f0529697e625bcca327a68",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/wave-ice.webp",
+      "width": 1200,
+      "height": 933,
+      "size_bytes": 26686,
+      "sha256": "4088df418dd3b6187dc54be036dd74e64dd67d45502f87c6566669a89574f0cc",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/wave-peach.webp",
+      "width": 1200,
+      "height": 675,
+      "size_bytes": 21350,
+      "sha256": "fe96aa1ecae99623e77016b76f901056ad07a4527556e3bf6db81f047ba0246e",
+      "pass": true
+    },
+    {
+      "asset": "public/assets/official/wave-sunrise.webp",
+      "width": 1200,
+      "height": 631,
+      "size_bytes": 64250,
+      "sha256": "c8d5c0bde60245064e60db35e8aedec1c67b7918bdb769fa94130e62c19a0576",
+      "pass": true
+    }
+  ]
+}

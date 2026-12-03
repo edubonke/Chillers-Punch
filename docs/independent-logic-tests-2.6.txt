@@ -1,0 +1,137 @@
+TypeScript 5.8.3: 29 source files transpiled; 0 syntax diagnostics.
+TAP version 13
+# Subtest: age affirmation blocks underage users and allows 18+ users
+ok 1 - age affirmation blocks underage users and allows 18+ users
+  ---
+  duration_ms: 1.533081
+  type: 'test'
+  ...
+# Subtest: stored age status only unlocks when explicitly eligible and compliance routes stay public
+ok 2 - stored age status only unlocks when explicitly eligible and compliance routes stay public
+  ---
+  duration_ms: 0.541478
+  type: 'test'
+  ...
+# Subtest: flavour stepper wraps cleanly and invalid slugs return undefined instead of falling back
+ok 3 - flavour stepper wraps cleanly and invalid slugs return undefined instead of falling back
+  ---
+  duration_ms: 0.38396
+  type: 'test'
+  ...
+# Subtest: stockist filtering supports region, channel, and empty state
+ok 4 - stockist filtering supports region, channel, and empty state
+  ---
+  duration_ms: 0.482205
+  type: 'test'
+  ...
+# Subtest: contact validation enforces required fields and builds direct mailto draft href
+ok 5 - contact validation enforces required fields and builds direct mailto draft href
+  ---
+  duration_ms: 1.327072
+  type: 'test'
+  ...
+# Subtest: WCAG contrast selection guarantees >= 4.5:1 text contrast and >= 3.0:1 focus indicator contrast
+ok 6 - WCAG contrast selection guarantees >= 4.5:1 text contrast and >= 3.0:1 focus indicator contrast
+  ---
+  duration_ms: 0.830908
+  type: 'test'
+  ...
+# Subtest: route document titles resolve accurately including product-not-found and 404 routes
+ok 7 - route document titles resolve accurately including product-not-found and 404 routes
+  ---
+  duration_ms: 0.56661
+  type: 'test'
+  ...
+# Subtest: motion policy pauses ambient motion on reduced-motion, user pause, hidden tab, or offscreen
+ok 8 - motion policy pauses ambient motion on reduced-motion, user pause, hidden tab, or offscreen
+  ---
+  duration_ms: 0.332832
+  type: 'test'
+  ...
+# Subtest: hero pointer offsets clamp safely and each flavour has a distinct motion profile
+ok 9 - hero pointer offsets clamp safely and each flavour has a distinct motion profile
+  ---
+  duration_ms: 0.73756
+  type: 'test'
+  ...
+# Subtest: route transition filter animates brand routes while keeping legal, contact, invalid-slug, and 404 static
+ok 10 - route transition filter animates brand routes while keeping legal, contact, invalid-slug, and 404 static
+  ---
+  duration_ms: 0.660505
+  type: 'test'
+  ...
+# Subtest: all 12 directed flavour transitions preserve >= 4.5:1 paired foreground/background contrast (M01)
+ok 11 - all 12 directed flavour transitions preserve >= 4.5:1 paired foreground/background contrast (M01)
+  ---
+  duration_ms: 0.900064
+  type: 'test'
+  ...
+# Subtest: unified motion policy disables entrance, ambient, parallax, and route transitions when user paused while keeping functional feedback (M06)
+ok 12 - unified motion policy disables entrance, ambient, parallax, and route transitions when user paused while keeping functional feedback (M06)
+  ---
+  duration_ms: 2.608514
+  type: 'test'
+  ...
+# Subtest: public directory only exposes individually supported listings
+ok 13 - public directory only exposes individually supported listings
+  ---
+  duration_ms: 0.160927
+  type: 'test'
+  ...
+# Subtest: route metadata distinguishes every product, missing routes and contact
+ok 14 - route metadata distinguishes every product, missing routes and contact
+  ---
+  duration_ms: 0.521693
+  type: 'test'
+  ...
+# Subtest: hidden and offscreen contexts stop scroll parallax
+ok 15 - hidden and offscreen contexts stop scroll parallax
+  ---
+  duration_ms: 0.088879
+  type: 'test'
+  ...
+# Subtest: contact validation rejects oversized and multiline header fields
+ok 16 - contact validation rejects oversized and multiline header fields
+  ---
+  duration_ms: 0.114842
+  type: 'test'
+  ...
+# Subtest: responsive product asset references preserve originals and expected dimensions
+ok 17 - responsive product asset references preserve originals and expected dimensions
+  ---
+  duration_ms: 0.367045
+  type: 'test'
+  ...
+# Subtest: stored rejection persists and malformed age status cannot unlock the website
+ok 18 - stored rejection persists and malformed age status cannot unlock the website
+  ---
+  duration_ms: 0.084237
+  type: 'test'
+  ...
+# Subtest: route metadata and legal-route eligibility match case-insensitive and trailing-slash URLs
+ok 19 - route metadata and legal-route eligibility match case-insensitive and trailing-slash URLs
+  ---
+  duration_ms: 0.26272
+  type: 'test'
+  ...
+# Subtest: email draft encodes reserved characters, normalises line endings and tolerates truncated Unicode
+ok 20 - email draft encodes reserved characters, normalises line endings and tolerates truncated Unicode
+  ---
+  duration_ms: 0.343117
+  type: 'test'
+  ...
+# Subtest: contact validation rejects embedded header control characters
+ok 21 - contact validation rejects embedded header control characters
+  ---
+  duration_ms: 0.09975
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 139.506549

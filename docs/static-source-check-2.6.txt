@@ -1,0 +1,2 @@
+Static source assertions passed (29 TypeScript source files inspected). Not a browser, build, or security certification.
+13 literal asset references and static external-link checks passed.
