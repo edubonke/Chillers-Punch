@@ -12,19 +12,19 @@ export const OurStoryPage: React.FC = () => {
   return (
     <div>
       <section className="border-b border-[#0b0b0d]/15 bg-[#f7f6f2] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+        <div className="mx-auto grid min-w-0 max-w-7xl grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="min-w-0 lg:col-span-7">
             <p className="font-mono-spec text-xs font-semibold tracking-widest text-[#c8420e] uppercase">
               Our Story · Chillers Punch
             </p>
             <KineticHeadline
               as="h1"
-              className="font-display mt-2 text-5xl leading-[0.88] font-extrabold tracking-tight text-[#0b0b0d] uppercase sm:text-6xl lg:text-7xl"
+              className="font-display mt-2 min-w-0 [overflow-wrap:anywhere] text-[clamp(2rem,10vw,3rem)] leading-[0.92] font-extrabold tracking-tight text-[#0b0b0d] uppercase sm:text-6xl lg:text-7xl"
             >
               From Humble Beginnings to Mzansi Shelves
             </KineticHeadline>
           </div>
-          <EditorialReveal delay={0.1} className="lg:col-span-5">
+          <EditorialReveal delay={0.1} className="min-w-0 lg:col-span-5">
             <p className="text-base leading-relaxed text-[#2b2b33] sm:text-lg">
               Chillers Punch represents the journey, the support, the inclusiveness, the possibility,
               and the power of standing in something together—a South African brand built alongside
@@ -51,7 +51,7 @@ export const OurStoryPage: React.FC = () => {
           <div className="mt-8 divide-y divide-[#0b0b0d]/15 border-y border-[#0b0b0d]/15">
             {CAMPAIGNS.map((item, idx) => (
               <EditorialReveal key={item.id} delay={idx * 0.05}>
-                <article className="grid gap-4 py-7 md:grid-cols-12 md:items-baseline">
+                <article className="grid min-w-0 grid-cols-1 gap-4 py-7 [overflow-wrap:anywhere] md:grid-cols-12 md:items-baseline">
                   <div className="font-mono-spec text-xs font-bold text-[#c8420e] uppercase md:col-span-3">
                     0{idx + 1} · {item.year} · {item.category}
                   </div>
@@ -69,7 +69,7 @@ export const OurStoryPage: React.FC = () => {
           <div className="mt-10">
             <Link
               to="/for-the-chillers"
-              className="inline-flex min-h-[48px] items-center gap-2 bg-[#0b0b0d] px-6 py-3 text-sm font-bold text-white uppercase transition-[background-color,color,transform] duration-200 hover:bg-[#e8561a] hover:text-[#0b0b0d] active:scale-[0.985]"
+              className="inline-flex min-h-[48px] max-w-full items-center gap-2 bg-[#0b0b0d] px-6 py-3 text-sm font-bold text-white uppercase transition-[background-color,color,transform] duration-200 hover:bg-[#e8561a] hover:text-[#0b0b0d] active:scale-[0.985]"
             >
               Explore For the Chillers
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
