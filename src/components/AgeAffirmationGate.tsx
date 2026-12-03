@@ -128,7 +128,7 @@ export const AgeAffirmationGate: React.FC = () => {
             </div>
 
             <p className="mt-6 text-xs leading-relaxed text-neutral-400">
-              No personal information or date of birth is collected. Selecting “Yes” stores an
+              Independent Kubhexa Digital redesign concept, not an authorised Chillers Punch website. No personal information or date of birth is collected. Selecting “Yes” stores an
               anonymous browser session eligibility flag until your browser session ends.
             </p>
           </div>
