@@ -94,7 +94,7 @@ export const SignatureHero: React.FC = () => {
       data-focus-surface={usesDarkInk ? 'light' : 'dark'}
       data-flavour-scene={activeFlavour.id}
       data-pointer-motion={policy.allowPointerTilt ? 'enabled' : 'disabled'}
-      className={`relative overflow-hidden flavour-transition ${inView ? '' : 'is-offscreen'}`}
+      className={`signature-hero relative isolate overflow-hidden flavour-transition ${inView ? '' : 'is-offscreen'}`}
       style={{
         backgroundColor: activeFlavour.theme.bg,
         color: heroInk,
@@ -108,14 +108,14 @@ export const SignatureHero: React.FC = () => {
           duration: allowEntrance ? MOTION_DURATIONS.flavour : 0,
           ease: MOTION_EASE.editorial,
         }}
-        className="pointer-events-none absolute inset-0"
+        className="signature-hero-art pointer-events-none absolute inset-0"
       >
         <FlavourEnvironmentBackdrop flavourId={activeFlavour.id} variant="hero" />
       </motion.div>
 
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between px-4 pt-5 pb-7 sm:px-6 lg:min-h-[min(86vh,780px)] lg:px-8 lg:pt-8 lg:pb-9">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
         {/* Top Editorial Ledger Strip */}
-        <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="relative z-30 flex items-center justify-between gap-3 border-b border-current/20 px-1 py-2 text-xs font-semibold">
+        <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="relative z-30 flex items-center justify-between gap-3 border-b border-current/20 py-2 text-xs font-semibold">
           <span className="font-mono-spec whitespace-nowrap tracking-wider uppercase">
             South Africa <span className="hidden sm:inline">· Est. 2023 </span>· 18+
           </span>
@@ -126,12 +126,12 @@ export const SignatureHero: React.FC = () => {
         </div>
 
         {/* Unified Spatial Composition */}
-        <div className="relative my-auto py-4 lg:py-8">
+        <div className="signature-hero-stage relative grid min-w-0 items-center gap-y-3 py-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-8 lg:gap-y-0 lg:py-5">
           {/* Desktop Freestanding Product Axis with MotionValue Pointer Tilt + Smooth Scroll Depth */}
           <motion.div
             data-motion-layer="can"
             style={allowScrollDepth ? { y: scrollCanY } : undefined}
-            className="pointer-events-none hidden lg:absolute lg:inset-y-0 lg:right-[6%] lg:z-20 lg:flex lg:items-center lg:justify-center xl:right-[9%]"
+            className="signature-hero-product pointer-events-none hidden min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:flex lg:items-center lg:justify-center"
           >
             <motion.div
               initial={allowEntrance ? { y: 14, rotate: -7, scale: 0.97 } : false}
@@ -140,7 +140,7 @@ export const SignatureHero: React.FC = () => {
                 duration: allowEntrance ? MOTION_DURATIONS.flavour : 0,
                 ease: MOTION_EASE.snappy,
               }}
-              className="relative flex items-center justify-center"
+              className="relative flex max-w-full items-center justify-center px-8 pt-12 pb-4"
             >
               {/* Signature HE NDAAA! decorative badge (fixed aspect to prevent layout shift) */}
               <motion.div
@@ -152,7 +152,7 @@ export const SignatureHero: React.FC = () => {
                   delay: allowEntrance ? 0.12 : 0,
                   ease: MOTION_EASE.snappy,
                 }}
-                className="absolute -top-5 -left-14 z-30 -rotate-6 bg-[#0b0b0d] px-3.5 py-2 shadow-[0_12px_26px_rgba(11,11,13,0.32)]"
+                className="signature-hero-badge absolute top-2 left-0 z-30 -rotate-6 bg-[#0b0b0d] px-3.5 py-2 shadow-[0_12px_26px_rgba(11,11,13,0.32)]"
               >
                 <img
                   src="/assets/official/he-ndaaa.webp"
@@ -175,7 +175,7 @@ export const SignatureHero: React.FC = () => {
                   {...productImageProps(activeFlavour, "(min-width: 1280px) 340px, (min-width: 1024px) 300px, (min-width: 640px) 170px, 135px")}
                   alt={activeFlavour.imageAlt}
                   fetchPriority="high"
-                  className="h-[460px] w-auto object-contain drop-shadow-[0_30px_38px_rgba(11,11,13,0.46)] xl:h-[530px]"
+                  className="signature-hero-can w-auto max-w-full object-contain drop-shadow-[0_30px_38px_rgba(11,11,13,0.46)]"
                 />
               </motion.div>
             </motion.div>
@@ -185,14 +185,14 @@ export const SignatureHero: React.FC = () => {
           <motion.div
             data-motion-layer="typography"
             style={allowScrollDepth ? { y: scrollTypeY } : undefined}
-            className="relative z-30"
+            className="signature-hero-heading relative z-30 min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end"
           >
             <h1
               id="hero-heading"
               tabIndex={-1}
               data-contrast-surface
               style={{ backgroundColor: activeFlavour.theme.bg }}
-              className="font-display w-fit max-w-full px-1 py-1 text-[clamp(2.5rem,11vw,4.15rem)] leading-[0.9] font-extrabold tracking-tight uppercase lg:max-w-[62%] lg:text-[clamp(4.4rem,7vw,7rem)]"
+              className="font-display w-fit max-w-full text-[clamp(2.5rem,11vw,4.15rem)] leading-[0.9] font-extrabold tracking-tight uppercase lg:text-[clamp(3.75rem,6.1vw,6.75rem)]"
             >
               <span className="block">Made For</span>
               <span className="block italic">The Chillers.</span>
@@ -243,8 +243,8 @@ export const SignatureHero: React.FC = () => {
           </div>
 
           {/* Editorial Statement + Immediately Interactive Primary Actions */}
-          <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="relative z-30 mt-5 px-1 py-2 lg:mt-8 lg:max-w-2xl">
-            <p className="hidden text-lg leading-relaxed font-medium lg:block lg:max-w-lg">
+          <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="signature-hero-copy relative z-30 min-w-0 mt-2 py-2 lg:col-start-1 lg:row-start-2 lg:mt-4 lg:self-start">
+            <p className="hidden max-w-xl text-base leading-relaxed font-medium lg:block xl:text-lg">
               {activeFlavour.tagline} Three 5% ready-to-drink spirit coolers and one crisp
               zero-alcohol pour crafted for South Africa.
             </p>
@@ -257,7 +257,7 @@ export const SignatureHero: React.FC = () => {
               <span>{activeFlavour.abv}</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 lg:mt-7 lg:max-w-2xl lg:gap-4">
+            <div className="flex flex-wrap items-center gap-3 lg:mt-5 lg:gap-3">
               <a
                 href="#flavour-universe"
                 className={`group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 px-5 py-3 text-xs font-bold tracking-wider uppercase sm:flex-none sm:whitespace-nowrap lg:min-h-[50px] lg:px-7 lg:text-sm ${
@@ -296,7 +296,7 @@ export const SignatureHero: React.FC = () => {
         </div>
 
         {/* Bottom Flavour Selector & Responsible Drinking Footer Strip */}
-        <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-current/20 px-1 pt-3.5 lg:pt-4">
+        <div data-contrast-surface style={{ backgroundColor: activeFlavour.theme.bg }} className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-t border-current/20 pt-3.5 lg:pt-4">
           <div
             className="hidden flex-wrap items-center gap-2 lg:flex"
             role="group"
