@@ -228,6 +228,28 @@ try {
     });
   }
   await page.emulateMedia({reducedMotion:'no-preference'});
+
+  // Public smoke test identified the same programmatic heading outline on
+  // the catalogue. Check every route without suppressing interactive focus.
+  await record('All route headings retain semantic focus without decorative boxes',async()=>{
+    await page.setViewportSize({width:1440,height:900});
+    for(const route of routes){
+      await page.goto(origin+route);
+      const h=page.locator('main h1').first();
+      await h.waitFor();
+      await page.waitForFunction(()=>document.querySelector('main h1')?.getAttribute('tabindex')==='-1');
+      await h.focus();
+      const heading=await h.evaluate(el=>({focused:document.activeElement===el,outline:getComputedStyle(el).outlineStyle,shadow:getComputedStyle(el).boxShadow}));
+      assert.deepEqual(heading,{focused:true,outline:'none',shadow:'none'},route);
+    }
+    await page.goto(origin+'/products');
+    await page.locator('main h1').waitFor();
+    const control=page.getByRole('button',{name:'All Products (4)',exact:true});
+    await control.focus();
+    await page.keyboard.press('Tab');
+    const keyboard=await page.evaluate(()=>{const el=document.activeElement,s=getComputedStyle(el);return {interactive:el.matches('button,a[href],input,textarea,select,[tabindex="0"]'),visible:s.outlineStyle!=='none'||s.boxShadow!=='none'};});
+    assert.ok(keyboard.interactive&&keyboard.visible,JSON.stringify(keyboard));
+  });
   await record('uncaught application errors',async()=>assert.deepEqual(pageErrors,[]));
   await context.close();
 } finally {await browser.close();writeFileSync(new URL('browser-results.json',output),JSON.stringify({scope:'Local functional checks with external requests blocked. Not a performance or WCAG certification.',results,pageErrors,a11yResults},null,2));}
