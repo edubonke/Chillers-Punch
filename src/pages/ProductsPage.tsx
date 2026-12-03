@@ -80,7 +80,8 @@ export const ProductsPage: React.FC = () => {
 
           <p
             aria-live="polite"
-            className="font-mono-spec mt-4 text-xs font-semibold tracking-wider text-neutral-300 uppercase"
+            data-contrast-surface
+            className="font-mono-spec mt-4 bg-[#0b0b0d] text-xs font-semibold tracking-wider text-neutral-300 uppercase"
           >
             Showing {visibleProducts.length} of {PRODUCTS.length} Chillers Punch products
           </p>
@@ -118,7 +119,7 @@ export const ProductsPage: React.FC = () => {
                 }}
               >
                 <FlavourEnvironmentBackdrop flavourId={product.id} variant="detail" />
-                <span className="font-mono-spec absolute top-6 left-6 z-10 text-xs font-bold uppercase opacity-90">
+                <span data-contrast-surface style={{ backgroundColor: product.theme.bg }} className="font-mono-spec absolute top-6 left-6 z-20 px-2 py-1 text-xs font-bold uppercase">
                   0{index + 1} · {product.volume}
                 </span>
                 <motion.img
