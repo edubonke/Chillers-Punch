@@ -124,7 +124,7 @@ export const SipNChillSection: React.FC = () => {
                       Load &amp; Watch Episode
                     </button>
 
-                    <p className="mt-4 flex items-center gap-1.5 text-xs text-neutral-200">
+                    <p data-contrast-surface className="mt-4 flex items-center gap-1.5 bg-[#0b0b0d] px-2 py-1.5 text-xs text-neutral-200">
                       <ShieldCheck className="h-4 w-4 shrink-0 text-[#b3e8ff]" aria-hidden="true" />
                       Click to load external YouTube player (no autoplay, privacy-first).
                     </p>
