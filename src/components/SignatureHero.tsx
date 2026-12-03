@@ -275,7 +275,7 @@ export const SignatureHero: React.FC = () => {
 
               <Link
                 to="/where-to-buy"
-                className={`inline-flex min-h-[48px] items-center justify-center gap-2 px-5 py-3 text-xs font-bold tracking-wider uppercase sm:whitespace-nowrap transition-colors active:scale-[0.98] lg:min-h-[50px] lg:px-6 lg:text-sm ${secondaryCtaClasses}`}
+                className={`inline-flex min-h-[48px] items-center justify-center gap-2 px-5 py-3 text-xs font-bold tracking-wider uppercase sm:whitespace-nowrap transition-[border-color,transform] active:scale-[0.98] lg:min-h-[50px] lg:px-6 lg:text-sm ${secondaryCtaClasses}`}
               >
                 <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Where to Buy
